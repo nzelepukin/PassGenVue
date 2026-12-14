@@ -25,7 +25,7 @@ import SuperChecks from "./components/SuperChecks/SuperChecks.vue";
 import SuperInput from "./components/SuperInput.vue";
 import SuperRange from "./components/SuperRange.vue";
 import CharsetEditor from "./components/CharsetEditor.vue";
-import { DEFAULT_GROUPS, effectiveSets, generatePassword, uniqueChars } from "./charsets.mjs";
+import { DEFAULT_GROUPS, effectiveSets, generatePassword, poolOf } from "./charsets.mjs";
 
 const STORAGE_KEY = "passgen-settings-v1";
 
@@ -65,7 +65,7 @@ export default {
       return effectiveSets(this.groups, { excludeSimilar: this.excludeSimilar, exclude: this.exclude });
     },
     poolSize() {
-      return uniqueChars(this.sets.join("")).length;
+      return poolOf(this.sets).length;
     },
     entropy() {
       return this.poolSize > 1 ? Math.round(this.length * Math.log2(this.poolSize)) : 0;

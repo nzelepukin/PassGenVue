@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "passgen-docker",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "docker build -t pass-gen-vue . && exec docker run --rm --init --name passgen-preview -p 8080:8080 pass-gen-vue"],
+      "port": 8080
+    }
+  ]
+}

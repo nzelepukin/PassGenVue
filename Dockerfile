@@ -1,11 +1,11 @@
-FROM node:alpine as builder
+FROM node:22-alpine AS builder
 WORKDIR /home/node/app
-COPY package.json ./
-RUN npm i
+COPY package.json yarn.lock ./
+RUN yarn install --frozen-lockfile --ignore-engines
 COPY . .
-RUN npm run build
+RUN yarn build
 
-FROM node:alpine
+FROM node:22-alpine
 WORKDIR /home/node/app
 COPY --from=builder /home/node/app/dist ./dist
 COPY src/charsets.mjs ./src/charsets.mjs

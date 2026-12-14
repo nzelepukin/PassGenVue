@@ -51,15 +51,26 @@ export default {
   methods: {
     async copy() {
       if (!this.password) return;
+      let ok = false;
       try {
         await navigator.clipboard.writeText(this.password);
+        ok = true;
       } catch (e) {
         // Fallback for non-secure contexts (plain http on a non-localhost host).
         const el = this.$refs.field;
         el.select();
-        document.execCommand("copy");
+        try {
+          ok = document.execCommand("copy");
+        } catch (err) {
+          ok = false;
+        }
         el.setSelectionRange(0, 0);
         el.blur();
+      }
+      if (!ok) {
+        // Leave the text selected so the user can copy it manually.
+        this.$refs.field.select();
+        return;
       }
       this.copied = true;
       clearTimeout(this.timer);

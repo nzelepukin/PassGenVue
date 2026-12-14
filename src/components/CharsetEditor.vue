@@ -94,7 +94,7 @@ export default {
       this.$emit("update:groups", this.groups.filter((_, i) => i !== index));
     },
     add() {
-      const id = "custom-" + Date.now().toString(36);
+      const id = "custom-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
       this.$emit("update:groups", [...this.groups, { id, label: "Custom", chars: "", enabled: true }]);
       this.$nextTick(() => {
         const inputs = this.$el.querySelectorAll(".group-chars");

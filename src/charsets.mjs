@@ -36,16 +36,23 @@ function shuffle(arr) {
 }
 
 // Returns the character sets actually used for generation, after exclusions.
+// Each set is an array of characters (code points), so emoji and other
+// multi-unit characters are never split in half.
 export function effectiveSets(groups, { excludeSimilar, exclude }) {
   const banned = new Set(Array.from((exclude || "") + (excludeSimilar ? SIMILAR_CHARS : "")));
   return groups
     .filter((g) => g.enabled)
-    .map((g) => Array.from(uniqueChars(g.chars)).filter((c) => !banned.has(c)).join(""))
-    .filter((s) => s.length > 0);
+    .map((g) => Array.from(uniqueChars(g.chars)).filter((c) => !banned.has(c)))
+    .filter((set) => set.length > 0);
+}
+
+// All distinct characters across the given sets.
+export function poolOf(sets) {
+  return Array.from(new Set(sets.flat()));
 }
 
 export function generatePassword(length, sets, requireEach) {
-  const pool = uniqueChars(sets.join(""));
+  const pool = poolOf(sets);
   if (!pool.length || length <= 0) return "";
   const out = [];
   if (requireEach) {
