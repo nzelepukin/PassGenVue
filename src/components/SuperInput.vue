@@ -1,117 +1,156 @@
 <template>
-    <div class="main-div">
-        <div class="main-input"> 
-            <input class="main-input-password" :value="password" ref="message">
-            <div class="main-input-update" @click="this.method">
-                <svg fill="#A7A4A4" height="40px" width="40px"  viewBox="0 0 24 24" id="update-alt" data-name="Flat Line" xmlns="http://www.w3.org/2000/svg" class="icon flat-line">
-                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-                    <g id="SVGRepo_iconCarrier">
-                    <path id="primary" d="M5.07,8A8,8,0,0,1,20,12" style="fill: none; stroke: #A7A4A4; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2;"></path>
-                    <path id="primary-2" data-name="primary" d="M18.93,16A8,8,0,0,1,4,12" style="fill: none; stroke: #A7A4A4; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2;"></path>
-                    <polyline id="primary-3" data-name="primary" points="5 3 5 8 10 8" style="fill: none; stroke: #A7A4A4; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2;"></polyline>
-                    <polyline id="primary-4" data-name="primary" points="19 21 19 16 14 16" style="fill: none; stroke: #A7A4A4; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2;"></polyline></g>
-                </svg>
-            </div>
-        </div>
-        <button class="main-input-copy" @click="copyText">
-            <svg class="main-input-copy-icon" fill="#000000" height="50px" width="50px" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" enable-background="new 0 0 64 64" xml:space="preserve">
-                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-                <g id="SVGRepo_iconCarrier"> 
-                    <g id="Text-files"> 
-                        <path d="M53.9791489,9.1429005H50.010849c-0.0826988,0-0.1562004,0.0283995-0.2331009,0.0469999V5.0228 C49.7777481,2.253,47.4731483,0,44.6398468,0h-34.422596C7.3839517,0,5.0793519,2.253,5.0793519,5.0228v46.8432999 c0,2.7697983,2.3045998,5.0228004,5.1378999,5.0228004h6.0367002v2.2678986C16.253952,61.8274002,18.4702511,64,21.1954517,64 h32.783699c2.7252007,0,4.9414978-2.1725998,4.9414978-4.8432007V13.9861002 C58.9206467,11.3155003,56.7043495,9.1429005,53.9791489,9.1429005z M7.1110516,51.8661003V5.0228 c0-1.6487999,1.3938999-2.9909999,3.1062002-2.9909999h34.422596c1.7123032,0,3.1062012,1.3422,3.1062012,2.9909999v46.8432999 c0,1.6487999-1.393898,2.9911003-3.1062012,2.9911003h-34.422596C8.5049515,54.8572006,7.1110516,53.5149002,7.1110516,51.8661003z M56.8888474,59.1567993c0,1.550602-1.3055,2.8115005-2.9096985,2.8115005h-32.783699 c-1.6042004,0-2.9097996-1.2608986-2.9097996-2.8115005v-2.2678986h26.3541946 c2.8333015,0,5.1379013-2.2530022,5.1379013-5.0228004V11.1275997c0.0769005,0.0186005,0.1504021,0.0469999,0.2331009,0.0469999 h3.9682999c1.6041985,0,2.9096985,1.2609005,2.9096985,2.8115005V59.1567993z"></path> 
-                        <path d="M38.6031494,13.2063999H16.253952c-0.5615005,0-1.0159006,0.4542999-1.0159006,1.0158005 c0,0.5615997,0.4544001,1.0158997,1.0159006,1.0158997h22.3491974c0.5615005,0,1.0158997-0.4542999,1.0158997-1.0158997 C39.6190491,13.6606998,39.16465,13.2063999,38.6031494,13.2063999z"></path> 
-                        <path d="M38.6031494,21.3334007H16.253952c-0.5615005,0-1.0159006,0.4542999-1.0159006,1.0157986 c0,0.5615005,0.4544001,1.0159016,1.0159006,1.0159016h22.3491974c0.5615005,0,1.0158997-0.454401,1.0158997-1.0159016 C39.6190491,21.7877007,39.16465,21.3334007,38.6031494,21.3334007z"></path> 
-                        <path d="M38.6031494,29.4603004H16.253952c-0.5615005,0-1.0159006,0.4543991-1.0159006,1.0158997 s0.4544001,1.0158997,1.0159006,1.0158997h22.3491974c0.5615005,0,1.0158997-0.4543991,1.0158997-1.0158997 S39.16465,29.4603004,38.6031494,29.4603004z"></path> 
-                        <path d="M28.4444485,37.5872993H16.253952c-0.5615005,0-1.0159006,0.4543991-1.0159006,1.0158997 s0.4544001,1.0158997,1.0159006,1.0158997h12.1904964c0.5615025,0,1.0158005-0.4543991,1.0158005-1.0158997 S29.0059509,37.5872993,28.4444485,37.5872993z"></path> 
-                    </g> 
-                </g>
-            </svg>
-        </button>
+  <div class="pw-row">
+    <div class="pw-box">
+      <input
+        ref="field"
+        class="pw-field"
+        :class="{ 'pw-field--hint': !password }"
+        :value="password || hint"
+        readonly
+        aria-label="Generated password"
+        @focus="$event.target.select()"
+      />
+      <button class="icon-btn pw-refresh" type="button" title="Generate again" @click="$emit('refresh')">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#A7A4A4" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5.07,8A8,8,0,0,1,20,12" />
+          <path d="M18.93,16A8,8,0,0,1,4,12" />
+          <polyline points="5 3 5 8 10 8" />
+          <polyline points="19 21 19 16 14 16" />
+        </svg>
+      </button>
     </div>
+
+    <button class="icon-btn pw-copy" type="button" :title="copied ? 'Copied!' : 'Copy'" :disabled="!password" @click="copy">
+      <svg viewBox="0 0 64 64" width="50" height="50" fill="#000" aria-hidden="true">
+        <path d="M53.98,9.14H50.01c-.08,0-.16.03-.23.05V5.02C49.78,2.25,47.47,0,44.64,0H10.22C7.38,0,5.08,2.25,5.08,5.02V51.87c0,2.77,2.3,5.02,5.14,5.02h6.04v2.27C16.25,61.83,18.47,64,21.2,64H53.98c2.73,0,4.94-2.17,4.94-4.84V13.99C58.92,11.32,56.7,9.14,53.98,9.14ZM7.11,51.87V5.02c0-1.65,1.39-2.99,3.11-2.99H44.64c1.71,0,3.11,1.34,3.11,2.99V51.87c0,1.65-1.39,2.99-3.11,2.99H10.22C8.5,54.86,7.11,53.51,7.11,51.87ZM56.89,59.16c0,1.55-1.31,2.81-2.91,2.81H21.2c-1.6,0-2.91-1.26-2.91-2.81V56.89H44.64c2.83,0,5.14-2.25,5.14-5.02V11.13c.08.02.15.05.23.05h3.97c1.6,0,2.91,1.26,2.91,2.81Z" />
+        <path d="M38.6,13.21H16.25a1.02,1.02,0,0,0,0,2.03H38.6a1.02,1.02,0,0,0,0-2.03Z" />
+        <path d="M38.6,21.33H16.25a1.02,1.02,0,0,0,0,2.03H38.6a1.02,1.02,0,0,0,0-2.03Z" />
+        <path d="M38.6,29.46H16.25a1.02,1.02,0,0,0,0,2.03H38.6a1.02,1.02,0,0,0,0-2.03Z" />
+        <path d="M28.44,37.59H16.25a1.02,1.02,0,0,0,0,2.03H28.44a1.02,1.02,0,0,0,0-2.03Z" />
+      </svg>
+      <span class="pw-copied" :class="{ 'pw-copied--show': copied }">Copied!</span>
+    </button>
+  </div>
 </template>
+
 <script>
 export default {
-    name: "SuperInput",
-    props: {
-        password: String,
-        checks: {
-            type: Array
-        },
-        method: { type: Function }
+  name: "SuperInput",
+  props: {
+    password: { type: String, default: "" },
+    hint: { type: String, default: "" },
+  },
+  emits: ["refresh"],
+  data() {
+    return { copied: false, timer: null };
+  },
+  beforeUnmount() {
+    clearTimeout(this.timer);
+  },
+  methods: {
+    async copy() {
+      if (!this.password) return;
+      try {
+        await navigator.clipboard.writeText(this.password);
+      } catch (e) {
+        // Fallback for non-secure contexts (plain http on a non-localhost host).
+        const el = this.$refs.field;
+        el.select();
+        document.execCommand("copy");
+        el.setSelectionRange(0, 0);
+        el.blur();
+      }
+      this.copied = true;
+      clearTimeout(this.timer);
+      this.timer = setTimeout(() => (this.copied = false), 1200);
     },
-    methods: {
-        copyText() {
-          const element = this.$refs.message;
-          element.select();
-          element.setSelectionRange(0, 99999);
-          document.execCommand("copy");
-        }
-    }    
-}
+  },
+};
 </script>
-<style>
-.main-div {
-    position: relative;
+
+<style scoped>
+.pw-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
-.main-input {
-    position: relative;
-    display: inline-block;
-    width: 75%;
-    height: 70px;
-    background: #FFFFFF;
-    border: 2px solid #000000;
-    border-radius: 15px;
-    right: 4%;
+.pw-box {
+  flex: 1;
+  min-width: 0;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px 0 20px;
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 15px;
 }
-.main-input-password {
-    position: relative;
-    display: inline-block;
-    width: 80%;
-    height: 60px;
-    background: #FFFFFF;
-    font-family: 'Indie Flower';
-    font-style: normal;
-    font-weight: 400;
-    font-size: 30px;
-    line-height: 71px;
-    color: #000000; 
-    border: 0;
-    right:5%;
-    top: 3px;
-    text-align: center;
-    overflow: hidden !important;
-    text-overflow: ellipsis;
+.pw-field {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 30px;
+  text-align: center;
+  text-overflow: ellipsis;
 }
-.main-input-update {
-    position: absolute;
-    display: inline-block;
-    top: 20%;
+.pw-field--hint {
+  font-size: 20px;
+  color: #8a8a8a;
 }
-.main-input-copy {
-    position: absolute;
-    display: inline-block;
-    left: 85%;
-    top: 15%;
+.icon-btn {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
-.main-input-password:focus {
-    border: 0;
-    outline: 0;
+.icon-btn:active:not(:disabled) {
+  filter: drop-shadow(1px 2px 1px rgb(110, 109, 109));
+  transform: translateY(1px);
 }
-.main-input-password::selection {
-  background: #FFF; /* WebKit/Blink Browsers */
+.icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
-.main-input-copy {
-    border:none;
-    background: transparent;
+.pw-refresh:hover svg {
+  stroke: #6f6c6c;
 }
-.main-input-copy:active {
-    border:none;
-    background: transparent;
-    filter: drop-shadow(1px 2px 1px rgb(110, 109, 109));
+.pw-copy {
+  position: relative;
 }
-.main-input-copy-icon {
-    filter: drop-shadow(0px 0px 0px );
+.pw-copied {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, -4px);
+  font-size: 16px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+.pw-copied--show {
+  opacity: 1;
+  transform: translate(-50%, 2px);
+}
+@media (max-width: 560px) {
+  .pw-row {
+    gap: 10px;
+  }
+  .pw-box {
+    height: 58px;
+    padding: 0 8px 0 12px;
+  }
+  .pw-field {
+    font-size: 22px;
+  }
 }
 </style>

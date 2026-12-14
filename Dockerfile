@@ -1,7 +1,8 @@
 FROM node:alpine as builder
-COPY --chown=node:node . /home/node/app
 WORKDIR /home/node/app
+COPY package.json ./
 RUN npm i
+COPY . .
 RUN npm run build
 
 FROM node:alpine 

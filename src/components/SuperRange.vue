@@ -1,148 +1,128 @@
 <template>
-    <div class="field">
-        <button class="magic-circle" id="min" @click="minus">-</button>
-        <input 
-            type="range" 
-            class="main-slider-range" 
-            :min="min" 
-            :max="max" 
-            :value="value" 
-            steps="1"
-            >
-        <output class="slider"></output>
-        <button class="magic-circle" id="max" @click="plus">+</button>
+  <div class="range">
+    <button class="circle-btn" type="button" aria-label="Shorter" :disabled="modelValue <= min" @click="step(-1)">−</button>
+
+    <div class="range-track" :style="{ '--pct': pct }">
+      <input
+        class="range-input"
+        type="range"
+        :min="min"
+        :max="max"
+        step="1"
+        :value="modelValue"
+        aria-label="Password length"
+        @input="$emit('update:modelValue', Number($event.target.value))"
+      />
+      <output class="range-value">{{ modelValue }}</output>
     </div>
+
+    <button class="circle-btn" type="button" aria-label="Longer" :disabled="modelValue >= max" @click="step(1)">+</button>
+  </div>
 </template>
+
 <script>
 export default {
-    name: "SuperRange",
-    mounted() {
-        const rangeInput = document.querySelector('input[type="range"]');
-        this.moveText(this.value);
-        rangeInput.addEventListener("change", (e) => {
-          this.moveText(e.target.value);
-        });
-        rangeInput.addEventListener("input", (e) => {
-          this.moveText(e.target.value);
-        })
+  name: "SuperRange",
+  props: {
+    modelValue: { type: Number, required: true },
+    min: { type: Number, default: 4 },
+    max: { type: Number, default: 64 },
+  },
+  emits: ["update:modelValue"],
+  computed: {
+    pct() {
+      return (this.modelValue - this.min) / (this.max - this.min);
     },
-    props: {
-        password: String,
-        value: Number,
-        min: Number,
-        max: Number,
-        send_to_value: { type: Function },
-        generate: { type: Function }
+  },
+  methods: {
+    step(delta) {
+      const next = Math.min(this.max, Math.max(this.min, this.modelValue + delta));
+      this.$emit("update:modelValue", next);
     },
-    methods: {
-        moveText(newVal) {
-            const rangeText = document.querySelector(".slider");
-            let negNewVal = -1 * newVal;
-            rangeText.style.left = ((newVal-this.min)*64/(this.max-this.min) + "%");
-            rangeText.style.transform = "translate(" + negNewVal + "%, 2px)"; 
-            rangeText.innerHTML = newVal;
-            this.send_to_value(newVal);
-            this.generate();
-        },
-        minus() {
-            if (this.value>this.min) {
-                this.moveText(Number(this.value)-1);
-            }
-        },
-        plus() {
-            if (this.value<this.max) {
-                this.moveText(Number(this.value)+1);
-            }
-        }
-    }    
-}
+  },
+};
 </script>
-<style>
 
-.field {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 10%;
-    padding-top: 5%;
-    padding-bottom: 5%;
+<style scoped>
+.range {
+  --thumb: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-.field .main-slider-range {
-    -webkit-appearance: none;
-    width: 69%;
-    border-radius: 10px;
-    height: 5px ;
-    border: 1px solid #000000;
+.range-track {
+  position: relative;
+  flex: 1;
+  height: var(--thumb);
+  display: flex;
+  align-items: center;
 }
-.range .field .main-slider-range{
-    -webkit-appearance: none;
-    cursor: default;
+.range-input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  margin: 0;
+  border: 2px solid #000;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  outline: none;
 }
-input[type='range']::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    height: 40px;
-    width: 40px;
-    border-radius: 50%;
-    border: 2px solid #000000;
-    background: #FFFFFF;
-    font-family: 'Indie Flower';
-    font-style: normal;
-    font-size: 25px;
-    z-index: 1;
-  }
-.magic-circle {
-    height: 30px;
-    width: 30px;
-    border-radius: 50%;
-    border: 2px solid #000000;
-    background: #FFFFFF;
-    font-family: 'Indie Flower';
-    font-style: normal;
-    font-size: 25px;
-    align-items:center;
-    display: flex;
-    justify-content: center;
+.range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 2px solid #000;
+  border-radius: 50%;
+  background: #fff;
 }
-.magic-circle::selection {
-    background: transparent;
+.range-input::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 2px solid #000;
+  border-radius: 50%;
+  background: #fff;
+  box-sizing: border-box;
 }
-.magic-circle:active {
-    filter: drop-shadow(1px 2px 1px rgb(110, 109, 109));
+.range-input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.2);
 }
-.main-input-password {
-    position: relative;
-    display: inline-block;
-    width: 80%;
-    height: 60px;
-    background: #FFFFFF;
-    font-family: 'Indie Flower';
-    font-style: normal;
-    font-weight: 400;
-    font-size: 30px;
-    line-height: 71px;
-    color: #000000; 
-    border: 0;
-    right:5%;
-    top: 3px;
-    text-align: center;
-    overflow: hidden !important;
-    text-overflow: ellipsis;
+/* Number drawn on top of the thumb; position compensates for the thumb width. */
+.range-value {
+  position: absolute;
+  top: 0;
+  left: calc(var(--pct) * (100% - var(--thumb)));
+  width: var(--thumb);
+  height: var(--thumb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  pointer-events: none;
+  user-select: none;
 }
-.main-input-password:focus {
-    border: 0;
-    outline: 0;
+.circle-btn {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 2px;
+  border: 2px solid #000;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
 }
-.main-input-password::selection {
-  background: #FFF; /* WebKit/Blink Browsers */
+.circle-btn:active:not(:disabled) {
+  filter: drop-shadow(1px 2px 1px rgb(110, 109, 109));
 }
-.slider {
-    -webkit-user-select: none;
-    position:absolute;
-    font-family: 'Indie Flower';
-    font-style: normal;
-    font-size: 25px;
-    margin-left: 17%;
-    z-index: 0;
+.circle-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 </style>

@@ -1,53 +1,67 @@
 <template>
-    <div class="main-checks">
-        <div v-for="check in checks" v-bind:key="check" class="main-checks-div">
-            <input class="main-checks-check" type="checkbox" v-model="check.checked" /> 
-            <label id="check" class="main-checks-label">{{check.label}}</label>
-        </div>
-    </div>
+  <div class="checks">
+    <label v-for="group in groups" :key="group.id" class="check" :title="group.chars">
+      <input
+        class="check-box"
+        type="checkbox"
+        :checked="group.enabled"
+        @change="$emit('toggle', group.id, $event.target.checked)"
+      />
+      <span class="check-label">{{ group.label || "…" }}</span>
+    </label>
+  </div>
 </template>
+
 <script>
 export default {
-    name: "SuperChecks",
-    props: {
-        checks: {
-            type:Array
-        }
-    }
-}
+  name: "SuperChecks",
+  props: {
+    groups: { type: Array, required: true },
+  },
+  emits: ["toggle"],
+};
 </script>
-<style>
-.main-checks {
-    position: relative;
+
+<style scoped>
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 36px;
 }
-.main-checks-div {
-    display: inline-block;
-    padding-left: 1%;
-    margin-right: 10%;
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
 }
-.main-checks-check {
-    -webkit-appearance: none;
-    border-radius: 15px;
-    width: 40px;
-    height: 40px;
-    background: #FFFFFF;
-    border: 2px solid #000000;
-    box-shadow: inset 4px 4px 4px rgba(0, 0, 0, 0.25);
+.check-box {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  border: 2px solid #000;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: inset 4px 4px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
 }
-.main-checks-check:before {
-    z-index: 1;
+.check-box:checked {
+  background: #fff url(img/check.svg) center / 40px 40px no-repeat;
 }
-.main-checks-check:checked {
-    background-image: url(img/check.svg);
-    background-size: 40px 40px;
-    z-index: 2;
+.check-box:focus-visible {
+  outline: 3px solid rgba(0, 0, 0, 0.3);
+  outline-offset: 2px;
 }
-.main-checks-label {
-    font-family: 'Indie Flower';
-    font-style: normal;
-    font-size: 25px;
-    position: absolute;
-    margin-top: 1%;
-    margin-left: 1%;
+.check-label {
+  font-size: 25px;
+  line-height: 1;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 </style>
