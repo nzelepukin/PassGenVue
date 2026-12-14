@@ -13,6 +13,34 @@ Created with Vue-Cli
   - pool size and estimated entropy shown live
 - Settings are saved in `localStorage`
 
+## REST API
+The Docker image serves the UI and a REST endpoint on the same port:
+
+```
+GET /api/password?length=16&upper=true&lower=true&digits=true&symbols=false
+```
+
+| Parameter | Value | Meaning |
+|-----------|-------|---------|
+| `length`  | integer 4–64 | password length |
+| `upper`   | `true` / `false` | uppercase letters `A-Z` |
+| `lower`   | `true` / `false` | lowercase letters `a-z` |
+| `digits`  | `true` / `false` | digits `0-9` |
+| `symbols` | `true` / `false` | symbols `!@#$%^&*()-_=+[]{}\|;:,.<>?/~` |
+
+All parameters are required; booleans are case-insensitive. At least one set must be `true`,
+and the password always contains at least one character from every enabled set.
+
+Response `200`:
+```json
+{"password":"WTEBR3NNxNUunCHQ","length":16,"upper":true,"lower":true,"digits":true,"symbols":false}
+```
+Invalid input returns `400` with `{"error":"Bad request","details":[...]}`.
+
+```
+curl "http://localhost:8080/api/password?length=20&upper=true&lower=true&digits=true&symbols=true"
+```
+
 ## Fast run
 ```
 docker run -p 8080:8080 -d j0k3rswork/passgen-vue:v0.0.1

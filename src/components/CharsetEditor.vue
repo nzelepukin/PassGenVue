@@ -64,7 +64,7 @@
 </template>
 
 <script>
-import { DEFAULT_GROUPS } from "../charsets";
+import { DEFAULT_GROUPS } from "../charsets.mjs";
 
 export default {
   name: "CharsetEditor",

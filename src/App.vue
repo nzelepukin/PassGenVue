@@ -25,7 +25,7 @@ import SuperChecks from "./components/SuperChecks/SuperChecks.vue";
 import SuperInput from "./components/SuperInput.vue";
 import SuperRange from "./components/SuperRange.vue";
 import CharsetEditor from "./components/CharsetEditor.vue";
-import { DEFAULT_GROUPS, effectiveSets, generatePassword, uniqueChars } from "./charsets";
+import { DEFAULT_GROUPS, effectiveSets, generatePassword, uniqueChars } from "./charsets.mjs";
 
 const STORAGE_KEY = "passgen-settings-v1";
 
